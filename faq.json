@@ -1,0 +1,737 @@
+{
+ "version": "0.4",
+ "fecha_consulta": "2026-12-15",
+ "aviso": "Borrador. Cada respuesta se redactó con palabras propias a partir de fragmentos de resultados de búsqueda. Antes de usarla en el informe, abrir la fuente indicada y verificar el dato. Las preguntas marcadas como alto_cambio dependen de normas que cambian. v0.2: se descartaron F04 (DAP/DPU) y F11 (corrección de DAE) por menor relevancia, y se fusionó F14 en la pregunta de partidas.",
+ "faqs": [
+  {
+   "id": "F01",
+   "categoria": "incoterms",
+   "pregunta_es": "En una venta CIF, ¿quién asume el riesgo si la mercancía se daña durante la travesía marítima?",
+   "pregunta_en": "Under CIF, who bears the risk if the goods are damaged during the sea voyage?",
+   "terminos_clave_en": [
+    "CIF",
+    "risk transfer",
+    "on board",
+    "port of shipment",
+    "cargo insurance"
+   ],
+   "respuesta_es": "El comprador. Con CIF el riesgo pasa del vendedor al comprador cuando la mercancía queda cargada a bordo del buque en el puerto de embarque, aunque el vendedor contrate y pague el flete y un seguro hasta el destino. Ese seguro es a favor del comprador, que es quien reclama a la aseguradora. Por defecto, CIF exige una cobertura mínima equivalente a las Institute Cargo Clauses (C); las partes pueden pactar una mayor.",
+   "fuentes": [
+    {
+     "nombre": "ICC Academy. Incoterms 2020: CFR or CIF?",
+     "url": "https://academy.iccwbo.org/incoterms-2020-cfr-or-cif"
+    },
+    {
+     "nombre": "ICC Academy. Incoterms 2020: CIP or CIF?",
+     "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-cip-or-cif/"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "id": "F02",
+   "categoria": "incoterms",
+   "pregunta_es": "¿Qué diferencia hay entre CIF y CFR?",
+   "pregunta_en": "What is the difference between CIF and CFR?",
+   "terminos_clave_en": [
+    "CIF",
+    "CFR",
+    "insurance",
+    "cost and freight"
+   ],
+   "respuesta_es": "La única diferencia es el seguro. En ambos el vendedor contrata el transporte marítimo y el riesgo pasa al comprador al embarcar. En CIF el vendedor además debe contratar un seguro de carga en beneficio del comprador; en CFR no tiene esa obligación, por lo que el comprador haría bien en asegurar por su cuenta.",
+   "fuentes": [
+    {
+     "nombre": "ICC Academy. Incoterms 2020: CFR or CIF?",
+     "url": "https://academy.iccwbo.org/incoterms-2020-cfr-or-cif"
+    },
+    {
+     "nombre": "DHL Freight. Incoterms 2020",
+     "url": "https://www.dhl.com/nl-en/home/our-divisions/freight/customer-service/incoterms-2020.html"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "id": "F03",
+   "categoria": "incoterms",
+   "pregunta_es": "¿Cuántos Incoterms 2020 existen y cómo se clasifican?",
+   "pregunta_en": "How many Incoterms 2020 rules are there and how are they grouped?",
+   "terminos_clave_en": [
+    "Incoterms 2020",
+    "any mode of transport",
+    "sea and inland waterway"
+   ],
+   "respuesta_es": "Son once reglas. Siete sirven para cualquier modo de transporte: EXW, FCA, CPT, CIP, DAP, DPU y DDP. Cuatro son solo para transporte marítimo o fluvial: FAS, FOB, CFR y CIF.",
+   "fuentes": [
+    {
+     "nombre": "International Trade Administration. Know Your Incoterms",
+     "url": "https://trade.gov/know-your-Incoterms"
+    },
+    {
+     "nombre": "IHK Gießen-Friedberg. Incoterms 2020",
+     "url": "https://www.ihk.de/giessen-friedberg/service/english2016/foreign-trade/incoterms-2020-6267398"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "id": "F04",
+   "categoria": "incoterms",
+   "pregunta_es": "¿Quién gestiona el despacho de exportación y de importación bajo EXW, FCA y DDP?",
+   "pregunta_en": "Who handles export and import clearance under EXW, FCA and DDP?",
+   "terminos_clave_en": [
+    "EXW",
+    "FCA",
+    "DDP",
+    "export clearance",
+    "import clearance",
+    "duties and taxes"
+   ],
+   "respuesta_es": "Bajo EXW el vendedor no está obligado a gestionar el despacho de exportación, por lo que la ICC sugiere usar FCA cuando sea posible. Bajo FCA el vendedor despacha la exportación y entrega al transportista designado. Bajo DDP el vendedor se encarga además del despacho de importación, los derechos y los impuestos en destino.",
+   "fuentes": [
+    {
+     "nombre": "ICC Academy. Incoterms 2020: EXW or DDP?",
+     "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-exw-or-ddp/"
+    },
+    {
+     "nombre": "UPS. Incoterms 2020",
+     "url": "https://www.ups.com/de/en/supplychain/resources/incoterms-2020"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "categoria": "transporte",
+   "pregunta_es": "¿Cuándo conviene transporte marítimo, aéreo o multimodal, y qué diferencia hay entre FCL y LCL?",
+   "pregunta_en": "When should I use sea, air or multimodal transport, and what is the difference between FCL and LCL?",
+   "terminos_clave_en": [
+    "FCL",
+    "LCL",
+    "multimodal",
+    "air freight",
+    "ocean freight",
+    "consolidation"
+   ],
+   "respuesta_es": "El transporte aéreo es el más rápido y el más caro; el marítimo es el más económico para volúmenes grandes pero más lento; el multimodal combina modos (por ejemplo, marítimo y aéreo) para quedar entre ambos en costo y tiempo. En contenedor, FCL (carga completa) reserva el contenedor entero para un solo embarcador, mientras que LCL (carga parcial) comparte espacio con otras cargas y suele costar menos en envíos pequeños, aunque puede tardar más por la consolidación. Ro-Ro se usa para vehículos y maquinaria que ruedan a bordo del buque.",
+   "fuentes": [
+    {
+     "nombre": "Maersk. Logistics transport modes explained",
+     "url": "https://www.maersk.com/logistics-explained/transportation-and-freight/2024/02/01/logistics-transport-modes-explained"
+    },
+    {
+     "nombre": "UPS. Multimodal Transport Solutions",
+     "url": "https://www.ups.com/us/en/supplychain/freight/multimodal"
+    }
+   ],
+   "alto_cambio": false,
+   "nota_verificacion": "Ro-Ro no apareció en los fragmentos consultados: confirmar con una fuente de naviera antes de publicar esa frase.",
+   "id": "F05"
+  },
+  {
+   "id": "F06",
+   "categoria": "importacion_ecuador",
+   "pregunta_es": "¿Qué necesito para registrarme como importador en Ecuador?",
+   "pregunta_en": "What do I need to register as an importer in Ecuador?",
+   "terminos_clave_en": [
+    "RUC",
+    "digital certificate",
+    "token",
+    "Ecuapass",
+    "OCE"
+   ],
+   "respuesta_es": "Se necesita un RUC activo ante el SRI, un certificado digital de firma electrónica (token) y el registro como operador de comercio exterior (importador) en el sistema Ecuapass, que aprueba el SENAE. El registro en Ecuapass no tiene costo, pero sí el token que cobra cada entidad certificadora.",
+   "fuentes": [
+    {
+     "nombre": "gob.ec. Registro como OCE importador/exportador en Ecuapass",
+     "url": "https://www.gob.ec/senae/tramites/aprobacion-registro-oce-importadorexportador-sistema-informatico-ecuapass"
+    },
+    {
+     "nombre": "SENAE. Trámite SENAE-001-003-001",
+     "url": "https://www.gob.ec/sites/default/files/sign/procedure-SENAE-001-003-001-20261010121212-20421415-signed.pdf"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "id": "F07",
+   "categoria": "importacion_ecuador",
+   "pregunta_es": "¿Qué es la Declaración Aduanera de Importación (DAI) y cuáles son los pasos principales?",
+   "pregunta_en": "What is the import customs declaration (DAI) and what are the main steps?",
+   "terminos_clave_en": [
+    "DAI",
+    "import declaration",
+    "customs broker",
+    "duties payment",
+    "physical inspection"
+   ],
+   "respuesta_es": "La DAI es el formulario donde se registra la información de la mercancía que se importa; según el SENAE se transmite a través de un agente de aduana. Con la transmisión se genera la liquidación de tributos. Luego el importador paga los tributos, la mercancía puede pasar por aforo (revisión) y finalmente se retira.",
+   "fuentes": [
+    {
+     "nombre": "SENAE. Registro de la DAI (SENAE-002-002-001)",
+     "url": "https://www.gob.ec/sites/default/files/sign/procedure-SENAE-002-002-001-20261010131313-20426138-signed.pdf"
+    },
+    {
+     "nombre": "SENAE. Autorización de ingreso de mercancías (importación para el consumo)",
+     "url": "https://www.gob.ec/senae/tramites/autorizacion-ingreso-mercancias-acogidas-al-regimen-importacion-consumo"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "id": "F08",
+   "categoria": "importacion_ecuador",
+   "pregunta_es": "¿Qué tributos se pagan al importar a Ecuador?",
+   "pregunta_en": "Which taxes and duties are paid when importing into Ecuador?",
+   "terminos_clave_en": [
+    "ad valorem",
+    "FODINFA",
+    "VAT",
+    "customs value",
+    "CIF"
+   ],
+   "respuesta_es": "En general: el arancel ad valorem según la partida, el FODINFA (0,5 % del valor en aduana) y el IVA (15 % como tarifa general vigente). El IVA se calcula sobre una base que suma el valor CIF más los tributos anteriores. Existen tarifas distintas y exoneraciones según el producto y el régimen.",
+   "fuentes": [
+    {
+     "nombre": "eAduana. Tributos al comercio exterior",
+     "url": "https://www.eaduana.com/legislacion-aduanera/tributos-al-comercio-exterior-ecuador"
+    },
+    {
+     "nombre": "El Universo. IVA 15 % según el SRI",
+     "url": "https://www.eluniverso.com/noticias/economia/iva-tarifa-15-sri-circular-2025-nota/"
+    }
+   ],
+   "alto_cambio": true,
+   "nota_verificacion": "Confirmar la composición de la base del IVA en la normativa del SRI/COPCI y la tarifa en circular oficial."
+  },
+  {
+   "id": "F09",
+   "categoria": "importacion_ecuador",
+   "pregunta_es": "¿Qué es la Ventanilla Única Ecuatoriana y para qué se usa en una importación?",
+   "pregunta_en": "What is the Ecuadorian Single Window and what is it used for in an import?",
+   "terminos_clave_en": [
+    "Single Window",
+    "VUE",
+    "prior control authorization",
+    "token"
+   ],
+   "respuesta_es": "Es la plataforma virtual donde se presentan los documentos de la operación. Al llegar la mercancía, el SENAE autoriza el pago de tributos y su liberación mediante ese sistema. Para las mercancías con control previo, la autorización se obtiene en la Ventanilla Única. La firma electrónica (token) es requisito para operar en Ecuapass.",
+   "fuentes": [
+    {
+     "nombre": "International Trade Administration. Ecuador import requirements and documentation",
+     "url": "https://trade.gov/country-commercial-guides/ecuador-import-requirements-and-documentation"
+    },
+    {
+     "nombre": "SENAE. Autorización de ingreso de mercancías (importación para el consumo)",
+     "url": "https://www.gob.ec/senae/tramites/autorizacion-ingreso-mercancias-acogidas-al-regimen-importacion-consumo"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "id": "F10",
+   "categoria": "exportacion_ecuador",
+   "pregunta_es": "¿Cómo se exporta definitivamente desde Ecuador?",
+   "pregunta_en": "How does a definitive export from Ecuador work?",
+   "terminos_clave_en": [
+    "DAE",
+    "export declaration",
+    "commercial invoice",
+    "packing list",
+    "authorized exit"
+   ],
+   "respuesta_es": "El exportador, registrado como operador de comercio exterior en Ecuapass, transmite la Declaración Aduanera de Exportación (DAE) con la factura comercial, proforma o lista de empaque. Con el estado «salida autorizada» se procede al embarque. No es obligatorio contratar un agente de aduana. La mercancía debe salir del territorio aduanero dentro de los treinta días siguientes a la aceptación de la DAE.",
+   "fuentes": [
+    {
+     "nombre": "SENAE. Autorización de exportación definitiva de mercancías",
+     "url": "https://www.gob.ec/senae/tramites/autorizacion-exportacion-definitiva-mercancias"
+    },
+    {
+     "nombre": "SENAE. Registro de la DAE",
+     "url": "https://www.gob.ec/senae/tramites/registro-declaracion-aduanera-exportacion"
+    }
+   ],
+   "alto_cambio": false
+  },
+  {
+   "categoria": "exportacion_eeuu",
+   "pregunta_es": "¿Cuándo debo presentar la EEI (Electronic Export Information) al exportar desde EE. UU.?",
+   "pregunta_en": "When must I file Electronic Export Information (EEI) when exporting from the United States?",
+   "terminos_clave_en": [
+    "EEI",
+    "AES",
+    "AESDirect",
+    "Schedule B",
+    "NOEEI",
+    "USPPI"
+   ],
+   "respuesta_es": "La EEI se presenta en el Automated Export System (AES) cuando el valor de la mercancía clasificada bajo cada número de Schedule B supera USD 2.500, o cuando existe otra obligación específica, como una licencia de exportación. Antes de exportar hay que obtener el número de Schedule B en el sitio del Census Bureau. Si el envío está por debajo del umbral, se anota «NOEEI» con la cita reglamentaria correspondiente (por ejemplo, 30.37(a)).",
+   "fuentes": [
+    {
+     "nombre": "International Trade Administration. Electronic Export Information (EEI)",
+     "url": "https://www.trade.gov/electronic-export-information-eei"
+    },
+    {
+     "nombre": "International Trade Administration. Filing through the Automated Export System",
+     "url": "https://trade.gov/filing-your-export-shipments-through-automated-export-system-aes"
+    }
+   ],
+   "alto_cambio": false,
+   "nota_verificacion": "Confirmar el umbral y las excepciones en 15 CFR Part 30 (eCFR).",
+   "id": "F11"
+  },
+  {
+   "categoria": "importacion_eeuu",
+   "pregunta_es": "¿Qué es la fianza aduanera (customs bond) y para qué sirve ACE al importar a EE. UU.?",
+   "pregunta_en": "What is a customs bond and what is ACE used for when importing into the United States?",
+   "terminos_clave_en": [
+    "customs bond",
+    "continuous bond",
+    "single transaction bond",
+    "ACE",
+    "entry summary",
+    "CBP Form 7501"
+   ],
+   "respuesta_es": "La fianza aduanera es una garantía que respalda el pago de tributos y el cumplimiento de las obligaciones ante CBP. Puede ser de una sola transacción o continua; la continua cubre las entradas de un período de doce meses y es la habitual para importadores frecuentes. ACE (Automated Commercial Environment) es el sistema electrónico donde se presentan la información de liberación de la carga y el resumen de entrada. CBP exige que las fianzas continuas se presenten electrónicamente mediante ACE eBond.",
+   "fuentes": [
+    {
+     "nombre": "CBP. ACE eBond processing",
+     "url": "https://cbp.gov/trade/automated/ace-ebond-processing"
+    },
+    {
+     "nombre": "eCFR. 19 CFR 113.62, condiciones de la fianza de importación y entrada",
+     "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-113/subpart-G"
+    }
+   ],
+   "alto_cambio": false,
+   "nota_verificacion": "El monto mínimo de la fianza continua (se citó USD 50.000 en un despacho de abogados) debe confirmarse en CBP antes de incluirlo.",
+   "id": "F12"
+  },
+  {
+   "id": "F13",
+   "categoria": "importacion_eeuu",
+   "pregunta_es": "¿Qué cambia en 2027 para los importadores de registro extranjeros en EE. UU.?",
+   "pregunta_en": "What changes in 2027 for foreign importers of record in the United States?",
+   "terminos_clave_en": [
+    "importer of record",
+    "IOR",
+    "CBP",
+    "customs broker",
+    "interim final rule"
+   ],
+   "respuesta_es": "Según fuentes secundarias, a partir del 5 de enero de 2027 CBP aplica una regla final provisional que redefine quién califica como importador de registro estadounidense y obliga a los agentes de aduana a verificar y declarar ese estado en los formularios 3461 y 7501. Es una norma reciente: antes de actuar, consulte a un agente de aduana con licencia y revise el texto oficial.",
+   "fuentes": [
+    {
+     "nombre": "C.H. Robinson. CBP issues new importer of record requirements",
+     "url": "https://www.chrobinson.com/en-au/resources/blog/cbp-issues-new-importer-of-record-requirements"
+    },
+    {
+     "nombre": "Reed Smith. CBP to tighten importer requirements",
+     "url": "https://www.reedsmith.com/our-insights/blogs/trade-compliance-resource-hub/5283/cbp-to-tighten-importer-requirements/"
+    }
+   ],
+   "alto_cambio": true,
+   "nota_verificacion": "Fuentes secundarias. Abrir el aviso en el Federal Register y la página de CBP antes de citar."
+  },
+  {
+   "id": "F14",
+   "categoria": "importacion_eeuu",
+   "pregunta_es": "¿Qué tasas aduaneras adicionales cobra EE. UU. al importar (MPF y HMF)?",
+   "pregunta_en": "What additional US customs fees apply on import (MPF and HMF)?",
+   "terminos_clave_en": [
+    "MPF",
+    "HMF",
+    "merchandise processing fee",
+    "harbor maintenance fee"
+   ],
+   "respuesta_es": "La tasa de procesamiento de mercancías (MPF) es 0,3464 % del valor en entradas formales, con un mínimo y un máximo que se ajustan cada 1 de octubre: desde el 1 de octubre de 2026 son USD 34,58 y USD 670,86. La tasa de mantenimiento portuario (HMF) es 0,125 % y solo se aplica a carga que llega por buque.",
+   "fuentes": [
+    {
+     "nombre": "STR Trade Report. Customs user fees to increase",
+     "url": "https://www.strtrade.com/trade-news-resources/str-trade-report/august/customs-user-fees-to-increase"
+    },
+    {
+     "nombre": "C.H. Robinson. CBP trade and customs update",
+     "url": "https://www.chrobinson.com/en-us/resources/insights-and-advisories/client-advisories/2026q3/09-18-26-client-advisory-us-customs-and-border-protection-trade-and-customs-update/"
+    },
+    {
+     "nombre": "Alliance CHB. MPF and HMF",
+     "url": "https://alliancechb.com/duty-drawback/mpf-hmf-drawback-refunds/"
+    }
+   ],
+   "alto_cambio": true,
+   "nota_verificacion": "Confirmar en el aviso oficial de CBP en el Federal Register (año fiscal 2027)."
+  },
+  {
+   "id": "F15",
+   "categoria": "clasificacion",
+   "pregunta_es": "¿Cómo se lee una partida arancelaria (HS, HTS, NANDINA) y qué hago si no sé la que corresponde a mi producto?",
+   "pregunta_en": "How do I read a tariff heading (HS, HTS, NANDINA) and what if I do not know the right one for my product?",
+   "terminos_clave_en": [
+    "HS code",
+    "HTS",
+    "NANDINA",
+    "Schedule B",
+    "CROSS rulings",
+    "binding ruling"
+   ],
+   "respuesta_es": "Los seis primeros dígitos son el Sistema Armonizado (HS) de la Organización Mundial de Aduanas y son comunes entre países; cada país añade dígitos propios (EE. UU. usa diez en su arancel de importación, HTS, y el Schedule B para exportar). Ejemplo: el aguacate fresco se clasifica en la partida 0804.40 del HS; los dígitos siguientes dependen del arancel nacional vigente. Este asistente solo orienta y no emite clasificaciones vinculantes: para productos difíciles, la ITA recomienda consultar las resoluciones CROSS de CBP, y para una decisión con efecto legal hay que acudir al SENAE, a CBP o a un agente de aduana.",
+   "fuentes": [
+    {
+     "nombre": "International Trade Administration. An Overview of Harmonized System Codes",
+     "url": "https://www.trade.gov/feature-article/overview-harmonized-system-codes"
+    },
+    {
+     "nombre": "International Trade Administration. HS codes",
+     "url": "https://trade.gov/harmonized-system-hs-codes"
+    }
+   ],
+   "alto_cambio": false,
+   "nota_verificacion": "Confirmar los dígitos nacionales del aguacate en el Arancel Nacional del Ecuador y la partida 0804.40 en la fuente oficial. Añadir la página de consulta de clasificación del SENAE."
+  },
+  {
+   "id": "F16",
+   "categoria": "importacion_ecuador",
+   "pregunta_es": "¿Qué pasa y cuánto cuesta si ingreso a Ecuador por la sala de arribo del aeropuerto con compras, cosas o mercadería en mi maleta o equipaje?",
+   "pregunta_en": "What happens if I enter Ecuador through the airport arrival hall with purchases or merchandise in my baggage?",
+   "terminos_clave_en": [
+    "arrival hall",
+    "airport customs",
+    "traveler's baggage",
+    "personal effects",
+    "duty-free allowance",
+    "passenger declaration"
+   ],
+   "respuesta_es": "Por la sala de arribo internacional se pueden traer efectos personales del viajero sin pagar tributos, siempre que acompañen al pasajero, no tengan fines comerciales y respeten los límites del SENAE. Ejemplos de la normativa vigente desde mayo de 2026: licor hasta 3 litros por viajero, perfumes hasta 500 ml por persona (1.000 ml por grupo familiar) y otros bienes no listados hasta USD 500 en valor total. Si el equipaje supera esos límites o la mercadería es comercial, se consideran bienes tributables: el viajero debe acercarse a la oficina de aduana para la revisión (aforo) y el pago de tributos, o puede devolver la mercadería al exterior; el trámite no tiene costo, pero no declarar lo tributable puede acarrear sanciones. Este canal no sirve para importar mercadería para la venta: para eso corresponde una importación regular (DAI) o, para paquetes pequeños, el courier. Este asistente no calcula los tributos del viajero; confirme en el SENAE.",
+   "fuentes": [
+    {
+     "nombre": "SENAE. Trámite: Autorización de nacionalización de mercancías en sala de arribo internacional (gob.ec)",
+     "url": "https://www.gob.ec/sites/default/files/sign/procedure-SENAE-002-003-017-20261010131313-20426220-signed.pdf"
+    },
+    {
+     "nombre": "Primicias. Aduana reduce el límite de ingreso de licor (4 de mayo de 2026)",
+     "url": "https://www.primicias.ec/economia/aduana-ecuador-reduce-limite-ingreso-licor-comercio-informal-121815/"
+    },
+    {
+     "nombre": "Teleamazonas. Qué puede traer un viajero sin pagar impuestos (Resolución SENAE-SENAE-2026-0041-RE)",
+     "url": "https://www.teleamazonas.com/actualidad/noticias/ecuador/perfumes-zapatos-celulares-puedes-traer-ecuador-pagar-impuestos-esto-dice-aduana-131133/"
+    }
+   ],
+   "alto_cambio": true,
+   "nota_verificacion": "Confirmar en el texto oficial de la Resolución SENAE-SENAE-2026-0041-RE el límite de USD 500 en bienes no listados (fuente: prensa) y las sanciones por no declarar."
+  },
+  {
+   "id": "F17",
+   "categoria": "importacion_ecuador",
+   "pregunta_es": "¿Cómo funcionan los envíos por courier (régimen 4x4) y los paquetes postales hacia Ecuador?",
+   "pregunta_en": "How do courier shipments (4x4 regime) and postal parcels to Ecuador work?",
+   "terminos_clave_en": [
+    "courier",
+    "4x4",
+    "express delivery",
+    "postal traffic",
+    "small parcels",
+    "annual quota"
+   ],
+   "respuesta_es": "El régimen courier 4x4 permite recibir paquetes de uso personal de hasta 4 kilos y USD 400 de valor FOB, con una tasa única de USD 20 por paquete desde junio de 2025 y un cupo anual de USD 1.600 por destinatario (el SENAE tiene una consulta en línea del cupo disponible). Los paquetes postales de hasta 2 kilos y USD 2 de valor FOB están libres de tributos desde el 20 de agosto de 2025. Existen categorías superiores para envíos mayores, y la mercadería destinada a la venta no puede ingresar como uso personal. Los valores cambian con frecuencia: verifique en el SENAE antes de comprar.",
+   "fuentes": [
+    {
+     "nombre": "Primicias. Cambio en el régimen 4x4: aclaración del SENAE",
+     "url": "https://www.primicias.ec/economia/cambio-regimen-4x4-paquetes-servicio-aduana-102670/"
+    },
+    {
+     "nombre": "El Comercio. ¿Cuándo aplica el régimen 4x4 y cuál es el límite?",
+     "url": "https://www.elcomercio.com/actualidad/negocios/cuando-aplica-regimen-4x4-limite-para-compras-courier/"
+    },
+    {
+     "nombre": "SENAE. Trámite: Ingreso de mercancías mediante mensajería acelerada o courier (gob.ec)",
+     "url": "https://www.gob.ec/sites/default/files/sign/procedure-SENAE-002-003-014-20260808141414-20199688-signed.pdf"
+    }
+   ],
+   "alto_cambio": true,
+   "nota_verificacion": "Confirmar en el SENAE los límites vigentes de 4x4 (4 kg, USD 400, USD 20, cupo USD 1.600) y de la exención 2x2."
+  },
+  {
+   "id": "F18",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Qué debo declarar y qué pasa si llevo comida de Ecuador a Estados Unidos en mi equipaje?",
+   "pregunta_en": "What must I declare and what happens if I bring food from Ecuador to the United States in my baggage?",
+   "terminos_clave_en": [
+    "declare",
+    "agricultural products",
+    "CBP agriculture specialist",
+    "confiscated",
+    "penalties",
+    "USDA APHIS"
+   ],
+   "respuesta_es": "Todo viajero que ingresa a EE. UU. debe declarar todos los productos agrícolas o de fauna silvestre ante CBP, tanto en el equipaje facturado como en el de mano o en el vehículo. Si usted declara todo, no recibe sanciones aunque el inspector determine que algún producto no puede entrar; ese producto se confisca y se destruye. Si no declara un producto restringido o prohibido, puede enfrentar sanciones civiles y penales. USDA/APHIS define qué puede entrar y CBP lo hace cumplir en el aeropuerto. Conserve recibos y empaques originales como prueba del país de origen.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. Traveling From Another Country",
+     "url": "https://www.aphis.usda.gov/node/2203"
+    },
+    {
+     "nombre": "CBP. Bringing Agricultural Products Into the United States",
+     "url": "https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states"
+    },
+    {
+     "nombre": "CBP. Agriculture Notice (PDF)",
+     "url": "https://www.CBP.gov/sites/default/files/documents/agriculture-notice.pdf"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "regla_general",
+   "nota_verificacion": "Confirmar en APHIS y CBP la redacción vigente de la regla de declaración antes de la entrega."
+  },
+  {
+   "id": "F19",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Puedo llevar hornado, piel de cerdo, cueros, chicharrón, carne de cerdo, de res u otras carnes de Ecuador a Estados Unidos?",
+   "pregunta_en": "Can I bring hornado, pork, beef or other meats from Ecuador into the United States?",
+   "terminos_clave_en": [
+    "roast pork",
+    "pork",
+    "beef",
+    "meat",
+    "swine",
+    "hornado",
+    "animal health status of regions",
+    "pork skin",
+    "pork rinds",
+    "chicharron",
+    "pork products",
+    "African swine fever"
+   ],
+   "respuesta_es": "En general NO. USDA no permite a los viajeros traer la mayoría de la carne de res, cerdo, oveja o cabra. El hornado, la piel de cerdo, los cueros y el chicharrón son productos de cerdo, así que el criterio prudente es no llevarlos: USDA advierte que el virus de la peste porcina africana puede sobrevivir en productos de cerdo cocidos y crudos, y CBP ha decomisado tamales de cerdo en aeropuertos. Si un producto lleva carne como ingrediente (por ejemplo un caldo), normalmente también queda restringido. Las excepciones dependen de la situación sanitaria del país de origen y de que el producto sea comercial, empacado y etiquetado; este asistente no ha verificado el estatus actual de Ecuador para cerdo. Declare siempre: lo declarado no genera sanción, aunque se confisque.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. International Traveler: Meats, Poultry, and Seafood",
+     "url": "https://www.aphis.usda.gov/node/2212"
+    },
+    {
+     "nombre": "CBP. Bringing Agricultural Products Into the United States",
+     "url": "https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states"
+    },
+    {
+     "nombre": "USDA. Travelers: Help Stop the Spread of African Swine Fever",
+     "url": "https://www.aphis.usda.gov/traveling-with-ag-products/asf"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "no_permitido_en_general",
+   "nota_verificacion": "Verificar el estatus sanitario actual de Ecuador (cerdo) en la página Animal Health Status of Regions de APHIS."
+  },
+  {
+   "id": "F20",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Puedo llevar cuy de Ecuador a Estados Unidos?",
+   "pregunta_en": "Can I bring guinea pig (cuy) meat from Ecuador into the United States?",
+   "terminos_clave_en": [
+    "guinea pig",
+    "cuy",
+    "rodent meat",
+    "animal products",
+    "NCIE"
+   ],
+   "respuesta_es": "No encontré en las fuentes consultadas una regla específica para la carne de cuy, así que no puedo asegurar que se permita. Es un producto de origen animal y USDA remite estas consultas a su equipo de importación y exportación de productos animales. La prueba de «bien cocido» que publica APHIS aparece para aves y huevos de países afectados, no para el cuy. Práctica reportada por viajeros (no es una regla oficial): llevarlo solo cocido, sin ingredientes de cerdo y en empaque comercial cerrado. Declárelo siempre: lo declarado no genera sanción, aunque el inspector lo confisque.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. Traveling From Another Country (productos animales)",
+     "url": "https://www.aphis.usda.gov/node/2203"
+    },
+    {
+     "nombre": "CBP. Bringing Agricultural Products Into the United States",
+     "url": "https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "consultar_fuente_oficial",
+   "nota_verificacion": "Pendiente: consultar a APHIS Veterinary Services (NCIE) la admisibilidad de carne de cuy y anotar la respuesta."
+  },
+  {
+   "id": "F21",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Puedo llevar cangrejos o mariscos de Ecuador a Estados Unidos?",
+   "pregunta_en": "Can I bring crabs or seafood from Ecuador into the United States?",
+   "terminos_clave_en": [
+    "crab",
+    "seafood",
+    "shellfish",
+    "fish",
+    "FDA",
+    "fish and wildlife"
+   ],
+   "respuesta_es": "APHIS no regula la mayoría de los productos del mar; solo regula productos empanizados cuando el empanizado contiene ingredientes de origen animal como leche o huevo. Por eso los cangrejos muertos y cocinados, o una sopa de cangrejo con maíz, están en la zona de menor riesgo, siempre que el caldo no tenga carne de res ni de cerdo (CBP trata como restringido un producto que contiene carne de países restringidos, por ejemplo un caldo de res). No significa que todo ingrese libremente: otras agencias (FDA, Servicio de Pesca y Vida Silvestre) pueden aplicar sus propias reglas y el inspector de CBP decide en el aeropuerto. Declare siempre los cangrejos y mariscos, y confirme con la agencia competente si son vivos, de especies protegidas o en grandes cantidades.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. International Traveler: Meats, Poultry, and Seafood",
+     "url": "https://www.aphis.usda.gov/node/2212"
+    },
+    {
+     "nombre": "CBP. Bringing Agricultural Products Into the United States",
+     "url": "https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "depende",
+   "nota_verificacion": "Verificar en FDA y U.S. Fish and Wildlife Service los requisitos para crustáceos (vivos, cocidos, congelados)."
+  },
+  {
+   "id": "F22",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Puedo llevar humitas, tamales, empanadas de verde u otros platos preparados de Ecuador a Estados Unidos?",
+   "pregunta_en": "Can I bring humitas, tamales, plantain empanadas or other prepared dishes from Ecuador into the United States?",
+   "terminos_clave_en": [
+    "humita",
+    "tamale",
+    "prepared food",
+    "fresh corn",
+    "plantain",
+    "empanada",
+    "frozen vegetables"
+   ],
+   "respuesta_es": "Depende de los ingredientes, y el inspector decide. Lo que más problemas causa es la carne: CBP ha decomisado tamales de cerdo en aeropuertos. Las humitas o tamales solo de queso y maíz, sin ninguna carne, evitan ese problema. Queda por confirmar el componente vegetal: casi todas las frutas y verduras frescas o congeladas están prohibidas, y no encontré una regla específica para el choclo cocido en preparados. El queso sólido sí tiene excepción (ver la pregunta de lácteos). Las empanadas de verde (plátano) se acercan a la regla de frutas y verduras. Declárelas siempre; lo declarado no genera sanción aunque se confisque.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. International Traveler: Fruits and Vegetables",
+     "url": "https://www.aphis.usda.gov/traveling-with-ag-products/fruits-vegetables"
+    },
+    {
+     "nombre": "USDA APHIS. International Traveler: Meats, Poultry, and Seafood",
+     "url": "https://www.aphis.usda.gov/node/2212"
+    },
+    {
+     "nombre": "USDA APHIS. International Traveler: Milk, Dairy, and Egg Products",
+     "url": "https://www.aphis.usda.gov/node/2213"
+    },
+    {
+     "nombre": "CBS News. Hundreds of illegal pork tamales seized and destroyed at LAX",
+     "url": "https://www.cbsnews.com/losangeles/news/hundreds-of-illegal-tamales-seized-destroyed-at-lax"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "depende",
+   "nota_verificacion": "Pendiente: confirmar con APHIS si el choclo fresco, cocido o congelado en preparados como la humita puede ingresar."
+  },
+  {
+   "id": "F23",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Puedo llevar queso, yogurt u otros lácteos de Ecuador a Estados Unidos?",
+   "pregunta_en": "Can I bring cheese, yogurt or other dairy from Ecuador into the United States?",
+   "terminos_clave_en": [
+    "cheese",
+    "yogurt",
+    "dairy",
+    "milk products",
+    "butter",
+    "queso fresco"
+   ],
+   "respuesta_es": "APHIS indica que ciertos productos pueden entrar desde cualquier país: la mantequilla y los quesos sólidos, duros o blandos, siempre que no contengan carne ni sean líquidos como la ricotta o el requesón. Un queso fresco en pieza sólida encaja en esa descripción, pero declárelo. El yogurt y otros lácteos líquidos no aparecen en esa lista de excepciones; confirme los requisitos en la página oficial antes de llevarlos.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. International Traveler: Milk, Dairy, and Egg Products",
+     "url": "https://www.aphis.usda.gov/node/2213"
+    },
+    {
+     "nombre": "CBP. Bringing Agricultural Products Into the United States",
+     "url": "https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "depende",
+   "nota_verificacion": "Leer la página completa de lácteos de APHIS para yogurt y otros lácteos líquidos y registrar la regla exacta."
+  },
+  {
+   "id": "F24",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Puedo llevar frutas, verduras, frutas deshidratadas o conservas de Ecuador a Estados Unidos?",
+   "pregunta_en": "Can I bring fresh fruit, vegetables, dried fruit or canned goods from Ecuador into the United States?",
+   "terminos_clave_en": [
+    "fresh fruit",
+    "vegetables",
+    "dried fruit",
+    "canned fruit",
+    "frozen vegetables",
+    "home-canned"
+   ],
+   "respuesta_es": "Casi todas las frutas y verduras frescas, enteras o cortadas, están prohibidas por el riesgo de plagas, y casi todas las congeladas también. La mayoría de las deshidratadas no entra sin cumplir requisitos especiales. Las conservas de frutas y verduras comerciales sí pueden entrar si las declara; las caseras no, porque los métodos de enlatado varían. Declare todo.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. International Traveler: Fruits and Vegetables",
+     "url": "https://www.aphis.usda.gov/traveling-with-ag-products/fruits-vegetables"
+    },
+    {
+     "nombre": "CBP. Bringing Agricultural Products Into the United States",
+     "url": "https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "no_permitido_en_general",
+   "nota_verificacion": "Revisar en APHIS las excepciones vigentes por especie y país (por ejemplo la regla de tomates y pimientos de 2024)."
+  },
+  {
+   "id": "F25",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Puedo llevar snacks, chifles, mote, chochos, chocolate, café o atún enlatado de Ecuador a Estados Unidos?",
+   "pregunta_en": "Can I bring snacks, plantain chips, hominy, lupini beans, chocolate, coffee or canned tuna from Ecuador into the United States?",
+   "terminos_clave_en": [
+    "snacks",
+    "packaged food",
+    "canned tuna",
+    "coffee",
+    "chocolate",
+    "chips"
+   ],
+   "respuesta_es": "No encontré en las fuentes consultadas una regla específica para cada uno de estos productos, así que no puedo darles una respuesta definitiva. Lo que sí está claro: el atún enlatado es un producto del mar y APHIS no regula la mayoría de ellos; las conservas comerciales de frutas y verduras pueden entrar si se declaran; y los alimentos con carne o lácteos líquidos tienen restricciones. Lleve los productos en su empaque original y comercial, conserve los recibos, y declare todo: el inspector de CBP decide en el aeropuerto.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. Traveling From Another Country",
+     "url": "https://www.aphis.usda.gov/node/2203"
+    },
+    {
+     "nombre": "USDA APHIS. International Traveler: Meats, Poultry, and Seafood",
+     "url": "https://www.aphis.usda.gov/node/2212"
+    },
+    {
+     "nombre": "CBP. Bringing Agricultural Products Into the United States",
+     "url": "https://cbp.gov/travel/clearing-cbp/bringing-agricultural-products-united-states"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "depende",
+   "nota_verificacion": "Pendiente: confirmar en APHIS/FDA la regla de cada categoría (granos, legumbres, frutos secos, café, chocolate) antes de afirmarla."
+  },
+  {
+   "id": "F26",
+   "categoria": "alimentos_viajero_eeuu",
+   "pregunta_es": "¿Sirve que el producto venga empacado al vacío y con registro sanitario (RS) para entrar a Estados Unidos?",
+   "pregunta_en": "Does vacuum packaging and an Ecuadorian sanitary registration (RS) help a food product enter the United States?",
+   "terminos_clave_en": [
+    "vacuum sealed",
+    "commercially packaged",
+    "shelf-stable",
+    "hermetically sealed",
+    "sanitary registration",
+    "unopened package"
+   ],
+   "respuesta_es": "Ayuda, pero no es la regla de EE. UU. Las excepciones de APHIS hablan de productos comerciales, empacados y etiquetados, en envases cerrados, cocidos por un método comercial después del empaque, estables a temperatura ambiente (shelf-stable) y sin abrir. Un empaque al vacío que requiere refrigeración no es necesariamente estable a temperatura ambiente. El registro sanitario (RS) es una exigencia ecuatoriana: puede servir como evidencia de que el producto es comercial, pero no es un requisito de USDA. Conserve el empaque original y los recibos, y declare todo.",
+   "fuentes": [
+    {
+     "nombre": "USDA APHIS. International Traveler: Meats, Poultry, and Seafood",
+     "url": "https://www.aphis.usda.gov/node/2212"
+    },
+    {
+     "nombre": "USDA APHIS. International Traveler: Milk, Dairy, and Egg Products",
+     "url": "https://www.aphis.usda.gov/node/2213"
+    },
+    {
+     "nombre": "USDA APHIS. Traveling From Another Country",
+     "url": "https://www.aphis.usda.gov/node/2203"
+    }
+   ],
+   "alto_cambio": true,
+   "estado": "depende",
+   "nota_verificacion": "Confirmar con APHIS si un empaque al vacío refrigerado cumple la excepción de producto comercial para cada categoría."
+  }
+ ]
+}
