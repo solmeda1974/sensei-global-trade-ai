@@ -13,7 +13,7 @@ cargar_env()
 from app.core import Sesiones, cargar_faq, responder
 from app.db import DBError, MemoriaDB, SupabaseDB
 
-app = FastAPI(title="Sensei Global Trade AI")
+app = FastAPI(title="Sensei Olmeda Trade AI")
 FAQS = cargar_faq()
 SESIONES = Sesiones()
 

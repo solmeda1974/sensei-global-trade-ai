@@ -32,7 +32,7 @@ TIPOS = {"importacion": ["importar", "importacion", "import"], "exportacion": ["
 
 PLANTILLAS = {
     "es": {
-        "saludo": "Hola. Soy el asistente de Sensei Global Trade. Puedo responder preguntas sobre comercio exterior "
+        "saludo": "Hola. Soy el asistente de Sensei Olmeda Trade. Puedo responder preguntas sobre comercio exterior "
                   "Ecuador-EE. UU. o registrar una solicitud de asesoría.",
         "sin_fuente": "No encontré una respuesta confiable en mi base. Para no darle un dato incorrecto, le "
                       "recomiendo consultar la fuente oficial (SENAE, SRI, CBP) o registrar una solicitud de asesoría.",
@@ -52,7 +52,7 @@ PLANTILLAS = {
         "ok": "Solicitud registrada y verificada en la base de datos. Su número de referencia es {id}.",
         "err_db": "No pude confirmar el guardado de su solicitud, así que no la doy por registrada. Intente más tarde.",
         "fuente": "Fuente",
-        "calc_intro": "Hagamos el cálculo juntos: son 5 preguntas cortas (escriba «cancelar» para salir). Sirve para importación comercial de EE. UU. a Ecuador. Si trae mercadería en la maleta o por courier, escríbame «aeropuerto» o «courier».\n\nPaso 1 de 5. Valor de la mercadería (FOB) en USD. Ejemplo: 10000",
+        "calc_intro": "Hagamos el cálculo juntos: son 5 preguntas cortas (escriba «cancelar» para salir). Sirve para importación comercial de EE. UU. a Ecuador. Si trae mercadería en la maleta o por courier, escríbame «aeropuerto» o «courier».\n\nPaso 1 de 5. Valor de la mercadería (FOB = Free On Board, valor de la mercadería puesta a bordo, sin flete ni seguro) en USD. Ejemplo: 10000",
         "calc_flete": "Paso 2 de 5. Flete internacional en USD. Ejemplo: 1200 (escriba 0 si no hay)",
         "calc_seguro": "Paso 3 de 5. Seguro en USD. Ejemplo: 100 (escriba 0 si no hay)",
         "calc_arancel": "Paso 4 de 5. Arancel en porcentaje. Ejemplo: 10 (use 10 para probar; el real depende de la partida)",
@@ -66,7 +66,7 @@ PLANTILLAS = {
         "calc_err_db": "No pude leer las tasas vigentes de la base de datos, así que no calculo para no usar valores desactualizados. Intente más tarde.",
     },
     "en": {
-        "saludo": "Hello. I am the Sensei Global Trade assistant. I can answer foreign trade questions for "
+        "saludo": "Hello. I am the Sensei Olmeda Trade assistant. I can answer foreign trade questions for "
                   "Ecuador-US operations or log a consulting request.",
         "sin_fuente": "I could not find a reliable answer in my knowledge base. To avoid giving you a wrong figure, "
                       "please check the official source (SENAE, SRI, CBP) or log a consulting request.",
@@ -86,7 +86,7 @@ PLANTILLAS = {
         "ok": "Request logged and verified in the database. Your reference number is {id}.",
         "err_db": "I could not confirm that your request was saved, so I do not count it as logged. Please try later.",
         "fuente": "Source",
-        "calc_intro": "Let us do the calculation together: 5 short questions (type 'cancel' to exit). It covers commercial imports from the US to Ecuador. If you bring goods in your luggage or by courier, tell me 'airport' or 'courier'.\n\nStep 1 of 5. Goods value (FOB) in USD. Example: 10000",
+        "calc_intro": "Let us do the calculation together: 5 short questions (type 'cancel' to exit). It covers commercial imports from the US to Ecuador. If you bring goods in your luggage or by courier, tell me 'airport' or 'courier'.\n\nStep 1 of 5. Goods value (FOB = Free On Board, the value of the goods loaded on board, before freight and insurance) in USD. Example: 10000",
         "calc_flete": "Step 2 of 5. International freight in USD. Example: 1200 (type 0 if none)",
         "calc_seguro": "Step 3 of 5. Insurance in USD. Example: 100 (type 0 if none)",
         "calc_arancel": "Step 4 of 5. Duty rate in percent. Example: 10 (use 10 to try it; the real rate depends on the tariff heading)",
@@ -368,6 +368,7 @@ def paso_calculo(ses, texto, db):
     cuerpo = "\n".join(f"- {x['concepto']}: {x['monto']}  [{x['formula']}]" for x in filas)
     msg = (f"{t['calc_titulo']}\n{cuerpo}\n\nParámetros: {pie}\n\n{t['calc_aviso']}"
            if L == "es" else f"{t['calc_titulo']}\n{cuerpo}\n\nParameters: {pie}\n\n{t['calc_aviso']}")
+    msg += glosario(cuerpo + " " + pie + " FOB CIF", L)
     calculo = {"titulo": t["calc_titulo"], "filas": filas, "parametros": pie,
                "total": fmt_usd(r["costo_destino"], L), "unitario": fmt_usd(r["costo_unitario"], L)}
     return msg, "R3_calculo_ok", calculo
