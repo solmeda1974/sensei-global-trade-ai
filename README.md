@@ -1,4 +1,4 @@
-# Sensei Global Trade AI
+# Sensei Olmeda Trade AI
 
 Agente conversacional de comercio exterior Ecuador - EE. UU. (español e inglés).
 Proyecto académico UEES MINCD 500 (Inteligencia Artificial). **Use solo datos ficticios.**
