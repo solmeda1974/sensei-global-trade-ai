@@ -29,6 +29,26 @@ class TestCore(unittest.TestCase):
         self.assertEqual(o[0]["idioma"], "en")
         self.assertEqual(o[0]["faq_id"], "F02")
 
+    def test_consulta_en_ingles_responde_en_ingles(self):
+        o, _ = chat(["What is the difference between FCL and LCL?"])
+        r = o[0]["respuesta"]
+        self.assertEqual(o[0]["idioma"], "en")
+        self.assertEqual(o[0]["faq_id"], "F05")
+        self.assertIn("full container load", r)
+        self.assertIn("Source", r)
+        self.assertNotIn("Answer in Spanish", r)
+        self.assertIn("FCL = Full Container Load", r)
+        self.assertIn("LCL = Less than Container Load", r)
+
+    def test_glosario_en_espanol(self):
+        o, _ = chat(["En una venta CIF, quien asume el riesgo?"])
+        self.assertIn("Siglas:", o[0]["respuesta"])
+        self.assertIn("CIF = Cost, Insurance and Freight", o[0]["respuesta"])
+
+    def test_toda_faq_tiene_respuesta_en_ingles(self):
+        for f in cargar_faq()["faqs"] if isinstance(cargar_faq(), dict) else cargar_faq():
+            self.assertTrue(f.get("respuesta_en"), f["id"])
+
     def test_termino_ingles_en_conversacion_espanola(self):
         o, _ = chat(["Cuando debo presentar la EEI en una exportacion y que es Schedule B?"])
         self.assertEqual(o[0]["faq_id"], "F11")
@@ -170,6 +190,16 @@ class TestAlimentosCorreccion(unittest.TestCase):
     def test_vacio_y_registro_sanitario(self):
         r = responder("Sirve que venga empacado al vacio y con registro sanitario para Estados Unidos", "ac2", Sesiones(), cargar_faq(), MemoriaDB())
         self.assertEqual(r["faq_id"], "F26")
+
+    def test_cambio_de_intencion_en_calculo(self):
+        o, _ = chat(["Quiero calcular el costo de importar un lote", "10000", "quiero registrar una solicitud"])
+        self.assertEqual(o[1]["ruta"], "R3_calculo_dato")
+        self.assertEqual(o[2]["ruta"], "R5_registro_consent")
+        self.assertTrue(o[2].get("cambio_de_intencion"))
+
+    def test_pregunta_reformulada_misma_faq(self):
+        o, _ = chat(["Si compro CIF, quien asume el daño de la mercancia durante el viaje por mar?"])
+        self.assertEqual(o[0]["faq_id"], "F01")
 
 
 if __name__ == "__main__":
