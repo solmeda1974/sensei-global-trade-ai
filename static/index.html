@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sensei Global Trade AI</title>
+<title>Sensei Olmeda Trade AI</title>
 <style>
   :root { --fondo:#f4f7fb; --tinta:#2b3a4a; --suave:#6b7c8d; --borde:#dbe4ee; --azul:#dbe9f8; --azul2:#c4dbf2;
           --menta:#e3f3ed; --lila:#ece8f7; --durazno:#fff3e6; --acento:#2f7f6b; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--tinta); background:var(--fondo); }
-  header { background:linear-gradient(120deg,#dbe9f8 0%,#e6e1f6 100%); border-bottom:1px solid var(--borde); padding:18px 24px; }
+  header { display:flex; align-items:center; gap:16px; background:linear-gradient(120deg,#dbe9f8 0%,#e6e1f6 100%); border-bottom:1px solid var(--borde); padding:18px 24px; }
+  header .avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 1px 4px rgba(39,65,95,.25); }
   header h1 { margin:0; font-size:19px; font-weight:650; letter-spacing:.2px; color:#27415f; }
   header p { margin:3px 0 0; font-size:13px; color:#4f6580; }
   main { max-width:840px; margin:0 auto; padding:18px 16px 24px; }
@@ -40,8 +41,11 @@
 </head>
 <body>
 <header>
-  <h1>Sensei Global Trade AI</h1>
+  <img class="avatar" src="/avatar.jpg" alt="Sensei Olmeda Trade AI">
+  <div>
+  <h1>Sensei Olmeda Trade AI</h1>
   <p>Asistente de comercio exterior Ecuador – EE. UU. · Ecuador – US trade assistant (ES/EN)</p>
+  </div>
 </header>
 <main>
   <div class="aviso">
@@ -104,7 +108,7 @@ f.addEventListener("submit", e => { e.preventDefault(); const v = t.value.trim()
 document.getElementById("nuevo").addEventListener("click", () => { sesion = null; chat.innerHTML = ""; inicio(); });
 
 function inicio() {
-  agregar("asistente", "Hola. Soy el asistente de Sensei Global Trade. Puedo responder preguntas de comercio exterior " +
+  agregar("asistente", "Hola. Soy el asistente de Sensei Olmeda Trade. Puedo responder preguntas de comercio exterior " +
     "(Incoterms, importación a Ecuador, exportación a EE. UU.), calcular costos de importación o registrar una solicitud de asesoría.<br>" +
     "Hello. I can answer foreign trade questions in Spanish or English.");
 }
