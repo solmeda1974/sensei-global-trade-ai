@@ -374,10 +374,27 @@ def paso_calculo(ses, texto, db):
     return msg, "R3_calculo_ok", calculo
 
 
+def _cambio_de_intencion(texto, faqs):
+    """True si, en medio del calculo, la persona hace otra consulta (pregunta con fuente, registro o derivacion)."""
+    n = normalizar(texto).strip()
+    if n in ("cancelar", "cancel") or parse_num(texto) is not None:
+        return False
+    intencion = clasificar(texto)
+    if intencion in ("registrar", "derivar"):
+        return True
+    faq, p = buscar_faq(texto, faqs)
+    return faq is not None and p >= UMBRAL_FAQ
+
+
 def responder(texto, sid, sesiones, faqs, db):
     ses = sesiones.get(sid)
     ses["idioma"] = detectar_idioma(texto, ses["idioma"])
     t = PLANTILLAS[ses["idioma"]]
+    if ses["paso"] and ses["paso"].startswith("calc_") and _cambio_de_intencion(texto, faqs):
+        ses["paso"], ses["datos"] = None, {}
+        out = responder(texto, sid, sesiones, faqs, db)
+        out["cambio_de_intencion"] = True
+        return out
     if ses["paso"] and ses["paso"].startswith("calc_"):
         msg, ruta, calculo = paso_calculo(ses, texto, db)
         out = {"respuesta": msg, "intencion": "calcular", "ruta": ruta, "idioma": ses["idioma"]}
