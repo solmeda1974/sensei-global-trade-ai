@@ -204,8 +204,8 @@
           "url": "https://www.eaduana.com/legislacion-aduanera/tributos-al-comercio-exterior-ecuador"
         },
         {
-          "nombre": "El Universo. IVA 15 % según el SRI",
-          "url": "https://www.eluniverso.com/noticias/economia/iva-tarifa-15-sri-circular-2025-nota/"
+          "nombre": "SRI. Circular NAC-DGECCGC26-00000005 (IVA, tarifa vigente 15 %)",
+          "url": "https://www.primicias.ec/uploads/files/2026/04/03/NAC-DGECCGC26-00000005-1-.pdf"
         }
       ],
       "alto_cambio": true,
@@ -360,16 +360,16 @@
       "respuesta_es": "La tasa de procesamiento de mercancías (MPF) es 0,3464 % del valor en entradas formales, con un mínimo y un máximo que se ajustan cada 1 de octubre: desde el 1 de octubre de 2026 son USD 34,58 y USD 670,86. La tasa de mantenimiento portuario (HMF) es 0,125 % y solo se aplica a carga que llega por buque.",
       "fuentes": [
         {
-          "nombre": "STR Trade Report. Customs user fees to increase",
-          "url": "https://www.strtrade.com/trade-news-resources/str-trade-report/august/customs-user-fees-to-increase"
+          "nombre": "CBP. Federal Register 2026-15530 (MPF, año fiscal 2027)",
+          "url": "https://public-inspection.federalregister.gov/2026-15530.pdf"
         },
         {
-          "nombre": "C.H. Robinson. CBP trade and customs update",
-          "url": "https://www.chrobinson.com/en-us/resources/insights-and-advisories/client-advisories/2026q3/09-18-26-client-advisory-us-customs-and-border-protection-trade-and-customs-update/"
+          "nombre": "eCFR. 19 CFR 24.23 (MPF)",
+          "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-24/section-24.23"
         },
         {
-          "nombre": "Alliance CHB. MPF and HMF",
-          "url": "https://alliancechb.com/duty-drawback/mpf-hmf-drawback-refunds/"
+          "nombre": "eCFR. 19 CFR 24.24 (HMF)",
+          "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-24/section-24.24"
         }
       ],
       "alto_cambio": true,
