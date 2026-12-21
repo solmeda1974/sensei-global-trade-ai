@@ -139,7 +139,7 @@ def buscar_faq(pregunta: str, faqs):
         clave = set()
         for k in f["terminos_clave_en"]:
             clave |= tokens(k)
-        cuerpo = tokens(f["respuesta_es"])
+        cuerpo = tokens(f["respuesta_es"]) | tokens(f.get("respuesta_en", ""))
         p = (2 * len(q & titulo) + 2 * len(q & clave) + 0.5 * len(q & cuerpo)) / (2 * len(q))
         p = min(p, 1.0)
         if p > mejor_p:
@@ -164,12 +164,67 @@ def clasificar(texto: str) -> str:
     return "informar"
 
 
+SIGLAS = {
+    "EXW": ("Ex Works (en fábrica)", "Ex Works"),
+    "FCA": ("Free Carrier (franco transportista)", "Free Carrier"),
+    "FAS": ("Free Alongside Ship (franco al costado del buque)", "Free Alongside Ship"),
+    "FOB": ("Free On Board (franco a bordo)", "Free On Board"),
+    "CFR": ("Cost and Freight (costo y flete)", "Cost and Freight"),
+    "CIF": ("Cost, Insurance and Freight (costo, seguro y flete)", "Cost, Insurance and Freight"),
+    "CPT": ("Carriage Paid To (transporte pagado hasta)", "Carriage Paid To"),
+    "CIP": ("Carriage and Insurance Paid To (transporte y seguro pagados hasta)", "Carriage and Insurance Paid To"),
+    "DAP": ("Delivered At Place (entregada en lugar convenido)", "Delivered At Place"),
+    "DPU": ("Delivered at Place Unloaded (entregada y descargada en lugar convenido)", "Delivered at Place Unloaded"),
+    "DDP": ("Delivered Duty Paid (entregada con derechos pagados)", "Delivered Duty Paid"),
+    "FCL": ("Full Container Load (contenedor completo)", "Full Container Load"),
+    "LCL": ("Less than Container Load (carga consolidada)", "Less than Container Load"),
+    "Ro-Ro": ("Roll-on/Roll-off (carga rodante)", "Roll-on/Roll-off"),
+    "ICC": ("Cámara de Comercio Internacional", "International Chamber of Commerce"),
+    "RUC": ("Registro Único de Contribuyentes (Ecuador)", "Ecuadorian taxpayer ID"),
+    "SRI": ("Servicio de Rentas Internas (Ecuador)", "Ecuador's tax authority"),
+    "SENAE": ("Servicio Nacional de Aduana del Ecuador", "Ecuador's National Customs Service"),
+    "DAI": ("Declaración Aduanera de Importación", "Customs Import Declaration"),
+    "DAE": ("Declaración Aduanera de Exportación", "Customs Export Declaration"),
+    "FODINFA": ("Fondo de Desarrollo para la Infancia (tributo a la importación)", "Child Development Fund (import levy)"),
+    "IVA": ("Impuesto al Valor Agregado", "Value Added Tax"),
+    "EEI": ("Electronic Export Information (información electrónica de exportación)", "Electronic Export Information"),
+    "AES": ("Automated Export System (sistema automatizado de exportación)", "Automated Export System"),
+    "MPF": ("Merchandise Processing Fee (tasa de procesamiento de mercancías)", "Merchandise Processing Fee"),
+    "HMF": ("Harbor Maintenance Fee (tasa de mantenimiento portuario)", "Harbor Maintenance Fee"),
+    "CBP": ("Customs and Border Protection (aduana y protección fronteriza de EE. UU.)", "U.S. Customs and Border Protection"),
+    "ACE": ("Automated Commercial Environment (sistema aduanero electrónico de CBP)", "Automated Commercial Environment (CBP's electronic system)"),
+    "HS": ("Sistema Armonizado de designación y codificación de mercancías", "Harmonized System"),
+    "HTS": ("Harmonized Tariff Schedule (arancel armonizado de EE. UU.)", "Harmonized Tariff Schedule"),
+    "ITA": ("International Trade Administration (EE. UU.)", "International Trade Administration"),
+    "CROSS": ("base de resoluciones previas de clasificación de CBP", "CBP's database of customs rulings"),
+    "USDA": ("Departamento de Agricultura de EE. UU.", "U.S. Department of Agriculture"),
+    "APHIS": ("Servicio de Inspección de Sanidad Agropecuaria de EE. UU.", "Animal and Plant Health Inspection Service"),
+    "FDA": ("Administración de Alimentos y Medicamentos de EE. UU.", "U.S. Food and Drug Administration"),
+    "RS": ("Registro Sanitario (Ecuador)", "Sanitary Registration (Ecuador)"),
+    "NOEEI": ("«No EEI»: exención de presentar la EEI", "\"No EEI\": exemption from filing the EEI"),
+    "FOB": ("Free On Board (franco a bordo)", "Free On Board"),
+}
+
+
+def glosario(texto, idioma):
+    """Lista el significado de las siglas que aparecen en el texto, en el idioma de la conversacion."""
+    import re
+    visto, partes = set(), []
+    for sig, (es, en) in SIGLAS.items():
+        if sig in visto:
+            continue
+        if re.search(r"(?<![A-Za-z0-9])" + re.escape(sig) + r"(?![A-Za-z0-9])", texto):
+            visto.add(sig)
+            partes.append(f"{sig} = {es if idioma == 'es' else en}")
+    if not partes:
+        return ""
+    return ("\n\nSiglas: " if idioma == "es" else "\n\nAcronyms: ") + "; ".join(partes) + "."
+
+
 def formatear_respuesta(faq, idioma):
     t = PLANTILLAS[idioma]
     fuentes = "; ".join(f"{s['nombre']} ({s['url']})" for s in faq["fuentes"])
     pie = f"\n\n{t['fuente']}: {fuentes}"
-    if idioma == "en":
-        pie = ("\n\n(Answer in Spanish; key terms: " + ", ".join(faq["terminos_clave_en"]) + ")" + pie)
     estado = ""
     ETQ = {"no_permitido_en_general": ("Resultado: en general NO permitido.", "Result: generally NOT allowed."),
            "depende": ("Resultado: DEPENDE del producto y del inspector.", "Result: DEPENDS on the product and the inspector."),
@@ -181,7 +236,8 @@ def formatear_respuesta(faq, idioma):
     if faq.get("alto_cambio"):
         aviso = ("\n\nNota: este dato cambia con frecuencia; verifique la fuente oficial vigente." if idioma == "es"
                  else "\n\nNote: this figure changes often; check the current official source.")
-    return estado + faq["respuesta_es"] + aviso + pie
+    cuerpo = faq["respuesta_en"] if idioma == "en" and faq.get("respuesta_en") else faq["respuesta_es"]
+    return estado + cuerpo + glosario(cuerpo, idioma) + aviso + pie
 
 
 class Sesiones:
