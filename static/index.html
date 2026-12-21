@@ -5,38 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sensei Olmeda Trade AI</title>
 <style>
-  :root { --fondo:#f4f7fb; --tinta:#2b3a4a; --suave:#6b7c8d; --borde:#dbe4ee; --azul:#dbe9f8; --azul2:#c4dbf2;
-          --menta:#e3f3ed; --lila:#ece8f7; --durazno:#fff3e6; --acento:#2f7f6b; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--tinta); background:var(--fondo); }
-  header { display:flex; align-items:center; gap:16px; background:linear-gradient(120deg,#dbe9f8 0%,#e6e1f6 100%); border-bottom:1px solid var(--borde); padding:18px 24px; }
-  header .avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 1px 4px rgba(39,65,95,.25); }
-  header h1 { margin:0; font-size:19px; font-weight:650; letter-spacing:.2px; color:#27415f; }
-  header p { margin:3px 0 0; font-size:13px; color:#4f6580; }
-  main { max-width:840px; margin:0 auto; padding:18px 16px 24px; }
-  .aviso { background:var(--durazno); border:1px solid #f1dcc2; color:#6b4a1e; border-radius:10px; padding:10px 14px; font-size:12.5px; line-height:1.45; margin-bottom:14px; }
-  #chat { background:#fff; border:1px solid var(--borde); border-radius:14px; height:56vh; overflow-y:auto; padding:16px; box-shadow:0 2px 10px rgba(60,90,130,.06); }
-  .msg { max-width:88%; margin:0 0 12px; padding:11px 14px; border-radius:14px; line-height:1.5; font-size:14.5px; white-space:pre-wrap; word-wrap:break-word; }
-  .usuario { background:var(--azul2); color:#1d3557; margin-left:auto; border-bottom-right-radius:4px; }
-  .asistente { background:var(--menta); border:1px solid #d3ebe2; border-bottom-left-radius:4px; }
-  .ruta { display:inline-block; margin-top:7px; font-size:11px; color:#5b6f82; background:#fff; border:1px solid var(--borde); border-radius:10px; padding:1px 9px; }
-  .asistente a { color:#2a6aa6; }
-  table.calc { border-collapse:separate; border-spacing:0; width:100%; margin-top:9px; font-size:13px; background:#fff; border:1px solid var(--borde); border-radius:8px; overflow:hidden; }
-  table.calc th { background:var(--azul); color:#27415f; font-weight:600; }
-  table.calc td, table.calc th { border-bottom:1px solid #edf1f6; padding:6px 9px; text-align:left; }
-  table.calc tr:last-child td { border-bottom:0; }
+  :root { --fondo:#f3f5f8; --tinta:#1b2a3b; --suave:#64748b; --borde:#dfe5ec; --marino:#14263d; --acento:#1f4e79; --acento2:#173b5c;
+          --claro:#eef3f8; --ok:#2f6f5e; }
+  * { box-sizing:border-box; }
+  html,body { height:100%; }
+  body { margin:0; font-family:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--tinta); background:var(--fondo);
+         display:flex; flex-direction:column; -webkit-font-smoothing:antialiased; }
+  header { background:var(--marino); color:#fff; padding:14px 24px; display:flex; align-items:center; gap:14px; border-bottom:3px solid var(--acento); }
+  header .avatar { width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,.85); }
+  header h1 { margin:0; font-size:18px; font-weight:600; letter-spacing:.2px; }
+  header p { margin:2px 0 0; font-size:12.5px; color:#b8c7d9; }
+  header .estado { margin-left:auto; font-size:12px; color:#b8c7d9; display:flex; align-items:center; gap:6px; }
+  header .estado i { width:8px; height:8px; border-radius:50%; background:#4ade80; display:inline-block; }
+  main { width:100%; max-width:880px; margin:0 auto; padding:16px 16px 12px; flex:1; display:flex; flex-direction:column; min-height:0; }
+  .aviso { display:flex; gap:10px; background:#fbf8f1; border:1px solid #eadfc4; color:#5f4d22; border-radius:8px; padding:9px 12px; font-size:12px; line-height:1.45; margin-bottom:12px; }
+  .aviso b { font-weight:600; }
+  #chat { flex:1; min-height:300px; background:#fff; border:1px solid var(--borde); border-radius:12px; overflow-y:auto; padding:20px; box-shadow:0 1px 3px rgba(20,38,61,.06); scroll-behavior:smooth; }
+  .fila { display:flex; margin:0 0 14px; }
+  .fila.usuario { justify-content:flex-end; }
+  .msg { max-width:86%; padding:11px 15px; border-radius:12px; line-height:1.55; font-size:14.5px; white-space:pre-wrap; word-wrap:break-word; }
+  .usuario .msg { background:var(--acento); color:#fff; border-bottom-right-radius:3px; }
+  .asistente .msg { background:var(--claro); border:1px solid #e1e9f1; border-bottom-left-radius:3px; }
+  .asistente .msg a { color:var(--acento); }
+  .ruta { display:inline-block; margin-top:8px; font-size:11px; letter-spacing:.2px; color:var(--suave); background:#fff; border:1px solid var(--borde); border-radius:6px; padding:1px 8px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  table.calc { border-collapse:separate; border-spacing:0; width:100%; margin-top:10px; font-size:13px; background:#fff; border:1px solid var(--borde); border-radius:8px; overflow:hidden; white-space:normal; }
+  table.calc th { background:var(--marino); color:#fff; font-weight:600; font-size:12px; letter-spacing:.3px; }
+  table.calc td, table.calc th { border-bottom:1px solid #edf1f5; padding:7px 10px; text-align:left; }
+  table.calc tr:last-child td { border-bottom:0; background:#f7fafc; font-weight:600; }
   table.calc td.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .sugerencias { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
-  .sugerencias button { background:#000; border:1px solid #f5ff00; border-radius:16px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; color:#f5ff00; text-shadow:0 0 6px rgba(245,255,0,.55); }
-  .sugerencias button:hover { background:#1a1a00; box-shadow:0 0 8px rgba(245,255,0,.6); }
-  form { display:flex; gap:8px; margin-top:6px; }
-  input[type=text] { flex:1; padding:12px 14px; border:1px solid var(--borde); border-radius:10px; font-size:14.5px; background:#fff; color:var(--tinta); }
-  input[type=text]:focus { outline:2px solid #bcd6f0; border-color:#9cc0e6; }
-  button.enviar { background:var(--acento); color:#fff; border:0; border-radius:10px; padding:0 22px; font-size:14.5px; font-weight:600; cursor:pointer; }
-  button.enviar:hover { background:#276b5a; }
-  button.enviar:disabled { opacity:.6; cursor:wait; }
-  .pie { display:flex; justify-content:space-between; font-size:12px; color:var(--suave); margin-top:9px; }
-  .pie button { background:none; border:0; color:#2a6aa6; cursor:pointer; font-size:12px; padding:0; }
+  .escribiendo span { display:inline-block; width:6px; height:6px; margin:0 2px; border-radius:50%; background:#8aa0b8; animation:p 1.2s infinite; }
+  .escribiendo span:nth-child(2){animation-delay:.15s} .escribiendo span:nth-child(3){animation-delay:.3s}
+  @keyframes p { 0%,80%,100%{opacity:.25} 40%{opacity:1} }
+  .sugerencias { margin:12px 0 4px; }
+  .sugerencias .tit { font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--suave); margin-bottom:7px; font-weight:600; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; }
+  .chips button { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; color:var(--acento2); font-family:inherit; transition:border-color .15s, background .15s; }
+  .chips button:hover { border-color:var(--acento); background:var(--claro); }
+  .chips button:focus-visible, .enviar:focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
+  form { display:flex; gap:8px; margin-top:10px; }
+  input[type=text] { flex:1; padding:13px 15px; border:1px solid #c9d3de; border-radius:10px; font-size:15px; font-family:inherit; background:#fff; color:var(--tinta); }
+  input[type=text]:focus { outline:none; border-color:var(--acento); box-shadow:0 0 0 3px rgba(31,78,121,.15); }
+  button.enviar { background:var(--acento); color:#fff; border:0; border-radius:10px; padding:0 24px; font-size:14.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  button.enviar:hover { background:var(--acento2); }
+  button.enviar:disabled { opacity:.55; cursor:wait; }
+  .pie { display:flex; justify-content:space-between; font-size:12px; color:var(--suave); margin-top:10px; }
+  .pie button { background:none; border:0; color:var(--acento); cursor:pointer; font-size:12px; padding:0; font-family:inherit; }
+  .pie button:hover { text-decoration:underline; }
+  @media (max-width:600px) { header { padding:12px 14px; } header .estado { display:none; } header p { font-size:11.5px; } .msg { max-width:94%; } #chat { padding:14px; } }
 </style>
 </head>
 <body>
@@ -46,15 +61,14 @@
   <h1>Sensei Olmeda Trade AI</h1>
   <p>Asistente de comercio exterior Ecuador – EE. UU. · Ecuador – US trade assistant (ES/EN)</p>
   </div>
+  <div class="estado"><i></i>En línea / Online</div>
 </header>
 <main>
-  <div class="aviso">
-    Prototipo académico (UEES MINCD 500). Use solo datos ficticios: no escriba información personal real.
+  <div class="aviso"><div><b>Prototipo académico (UEES MINCD 500).</b> Use solo datos ficticios: no escriba información personal real.
     Las respuestas son orientativas y no reemplazan a la autoridad aduanera ni a un agente de aduana.
-    Escriba en español o en inglés. · Academic prototype: use fictitious data only.
-  </div>
+    Escriba en español o en inglés. · <i>Academic prototype: use fictitious data only.</i></div></div>
   <div id="chat" aria-live="polite"></div>
-  <div class="sugerencias" id="sug"></div>
+  <div class="sugerencias"><div class="tit">Preguntas sugeridas</div><div class="chips" id="sug"></div></div>
   <form id="f" autocomplete="off">
     <input type="text" id="t" maxlength="1000" placeholder="Escriba su pregunta / Type your question" aria-label="Mensaje">
     <button class="enviar" id="b" type="submit">Enviar</button>
@@ -73,26 +87,30 @@ function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 function enlazar(s) { return esc(s).replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'); }
 
 function agregar(clase, html, ruta, calculo) {
+  const fila = document.createElement("div"); fila.className = "fila " + clase;
   const d = document.createElement("div");
-  d.className = "msg " + clase;
-  d.innerHTML = html;
+  d.className = "msg";
+  d.innerHTML = html; fila.appendChild(d);
   if (calculo) {
     let h = "<table class='calc'><tr><th>Concepto</th><th>Fórmula</th><th>Monto</th></tr>";
     calculo.filas.forEach(r => h += `<tr><td>${esc(r.concepto)}</td><td>${esc(r.formula)}</td><td class='num'>${esc(r.monto)}</td></tr>`);
     d.insertAdjacentHTML("beforeend", h + "</table>");
   }
   if (ruta) d.insertAdjacentHTML("beforeend", `<br><span class="ruta">ruta: ${esc(ruta)}</span>`);
-  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  chat.appendChild(fila); chat.scrollTop = chat.scrollHeight;
 }
 
 async function enviar(texto) {
   agregar("usuario", esc(texto));
   b.disabled = true; document.getElementById("estado").textContent = "Consultando…";
+  const esp = document.createElement("div"); esp.className = "fila asistente";
+  esp.innerHTML = '<div class="msg escribiendo"><span></span><span></span><span></span></div>'; chat.appendChild(esp); chat.scrollTop = chat.scrollHeight;
   try {
     const r = await fetch("/chat", {method:"POST", headers:{"Content-Type":"application/json"},
                                     body: JSON.stringify({mensaje: texto, sesion: sesion})});
     if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
+    esp.remove();
     sesion = j.sesion;
     // Con tabla de calculo, el texto largo se omite: la tabla ya lo muestra.
     const cuerpo = j.calculo ? esc(j.calculo.titulo) + "<br>Total en destino: <b>" + esc(j.calculo.total) +
@@ -100,6 +118,7 @@ async function enviar(texto) {
     agregar("asistente", cuerpo, j.ruta, j.calculo);
     if (j.calculo) agregar("asistente", enlazar(j.respuesta.split("\n\n").slice(1).join("\n\n")), null, null);
   } catch (e) {
+    esp.remove();
     agregar("asistente", "No pude comunicarme con el servidor. Intente de nuevo en un momento.", "error_conexion");
   } finally { b.disabled = false; document.getElementById("estado").textContent = ""; t.focus(); }
 }
