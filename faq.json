@@ -195,7 +195,11 @@
         "FODINFA",
         "VAT",
         "customs value",
-        "CIF"
+        "CIF",
+        "impuestos",
+        "aranceles",
+        "taxes",
+        "duties"
       ],
       "respuesta_es": "En general: el arancel ad valorem según la partida, el FODINFA (0,5 % del valor en aduana) y el IVA (15 % como tarifa general vigente). El IVA se calcula sobre una base que suma el valor CIF más los tributos anteriores. Existen tarifas distintas y exoneraciones según el producto y el régimen.",
       "fuentes": [
