@@ -50,3 +50,8 @@ def salud():
 @app.get("/")
 def inicio():
     return FileResponse(Path(__file__).resolve().parent.parent / "static" / "index.html")
+
+
+@app.get("/avatar.jpg")
+def avatar():
+    return FileResponse(Path(__file__).resolve().parent.parent / "static" / "avatar.jpg")
